@@ -1,0 +1,17 @@
+# Rust
+/target/
+
+# WASM build artifacts
+/shared/budget-wasm/pkg/
+
+# Client / Node
+/client/node_modules/
+/client/dist/
+/client/.vite/
+
+# Environment & local secrets
+.env
+.env.local
+
+# OS / Editor
+.DS_Store
