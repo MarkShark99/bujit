@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: docker.io/library/postgres:17-alpine
+    environment:
+      POSTGRES_USER: bujit
+      POSTGRES_PASSWORD: bujit_dev_password
+      POSTGRES_DB: bujit
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  server:
+    image: docker.io/library/rust:slim
+    working_dir: /workspace
+    command: cargo run -p bujit-server
+    environment:
+      BUJIT_ADDR: "0.0.0.0:8080"
+    ports:
+      - "8801:8080"
+    volumes:
+      - .:/workspace:z
+      - cargo-target:/workspace/target
+      - cargo-registry:/usr/local/cargo/registry
+    depends_on:
+      - postgres
+
+  client:
+    image: docker.io/library/node:22-alpine
+    working_dir: /workspace/client
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    environment:
+      VITE_API_TARGET: "http://server:8080"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client:/workspace/client:z
+      - client-node-modules:/workspace/client/node_modules
+    depends_on:
+      - server
+
+volumes:
+  pgdata:
+  cargo-target:
+  cargo-registry:
+  client-node-modules:
