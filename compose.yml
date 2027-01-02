@@ -25,6 +25,18 @@ services:
     depends_on:
       - postgres
 
+  wasm:
+    build:
+      context: shared/budget-wasm
+      dockerfile: Containerfile
+    working_dir: /workspace
+    command: wasm-pack build shared/budget-wasm --target web --dev --out-dir pkg
+    volumes:
+      - .:/workspace:z
+      - wasm-target:/workspace/target
+      - cargo-registry:/usr/local/cargo/registry
+      - wasm-pack-cache:/root/.cache/.wasm-pack
+
   client:
     image: docker.io/library/node:22-alpine
     working_dir: /workspace/client
@@ -35,12 +47,18 @@ services:
       - "5173:5173"
     volumes:
       - ./client:/workspace/client:z
+      - ./shared:/workspace/shared:ro,z
       - client-node-modules:/workspace/client/node_modules
     depends_on:
-      - server
+      server:
+        condition: service_started
+      wasm:
+        condition: service_completed_successfully
 
 volumes:
   pgdata:
   cargo-target:
+  wasm-target:
   cargo-registry:
+  wasm-pack-cache:
   client-node-modules:
