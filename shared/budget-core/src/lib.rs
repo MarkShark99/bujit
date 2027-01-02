@@ -1,7 +1,9 @@
 //! Pure zero-based budgeting core logic shared between the server and WASM client.
 
+pub mod engine;
 pub mod types;
 
+pub use engine::{CategoryMonthSummary, MonthSummary};
 pub use types::{
     Account, AccountId, AccountType, Budget, Category, CategoryGroup, CategoryGroupId, CategoryId,
     Cents, Date, MonthlyBudget, SplitLine, Transaction, TransactionCategory, TransactionError,
