@@ -8,7 +8,10 @@
     "isolatedModules": true,
     "noEmit": true,
     "strict": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "paths": {
+      "budget-wasm": ["../shared/budget-wasm/pkg/budget_wasm.d.ts"]
+    }
   },
   "include": ["src/**/*.ts", "src/**/*.svelte"]
 }
