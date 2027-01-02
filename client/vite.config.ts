@@ -4,16 +4,22 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 
 const wasmPkgDir = fileURLToPath(new URL('../shared/budget-wasm/pkg', import.meta.url));
+const wasmEntry = fileURLToPath(
+  new URL('../shared/budget-wasm/pkg/budget_wasm.js', import.meta.url),
+);
 
 export default defineConfig({
   plugins: [svelte(), tailwindcss()],
   resolve: {
     alias: {
-      'budget-wasm': wasmPkgDir,
+      'budget-wasm': wasmEntry,
     },
   },
   optimizeDeps: {
     exclude: ['budget-wasm'],
+  },
+  worker: {
+    format: 'es',
   },
   server: {
     fs: {

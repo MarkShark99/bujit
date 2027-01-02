@@ -37,12 +37,23 @@ jobs:
   client:
     name: Client
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: client
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain (wasm32)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install wasm-pack
+        uses: jetli/wasm-pack-action@v0.4.0
+
+      - name: Build budget-wasm
+        run: wasm-pack build shared/budget-wasm --target web --release --out-dir pkg
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -52,10 +63,13 @@ jobs:
           cache-dependency-path: client/package-lock.json
 
       - name: Install dependencies
+        working-directory: client
         run: npm ci
 
       - name: Type-check Svelte app
+        working-directory: client
         run: npm run check
 
       - name: Build Svelte app
+        working-directory: client
         run: npm run build
