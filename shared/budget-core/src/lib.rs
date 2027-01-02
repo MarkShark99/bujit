@@ -3,7 +3,7 @@
 pub mod engine;
 pub mod types;
 
-pub use engine::{CategoryMonthSummary, MonthSummary};
+pub use engine::{CategoryMonthSummary, CreditCardPaymentSummary, MonthSummary};
 pub use types::{
     Account, AccountId, AccountType, Budget, Category, CategoryGroup, CategoryGroupId, CategoryId,
     Cents, Date, MonthlyBudget, SplitLine, Transaction, TransactionCategory, TransactionError,
